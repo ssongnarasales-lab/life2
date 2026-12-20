@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>인생 2회차 · 스무 살로 돌아간다면?</title>
+<title>인생 2회차 · 스무 살로 돌아간다면, 난 얼마나 부자가 될 수 있을까?</title>
 <meta name="description" content="태어난 해를 고르면 스무 살부터 실제 역사 속 주식·부동산·금·달러로 인생을 다시 살아봐요. IMF, 금융위기, 코인 광풍… 당신이라면 몇 위?">
-<meta property="og:title" content="인생 2회차 · 스무 살로 돌아간다면?">
+<meta property="og:title" content="인생 2회차 · 스무 살로 돌아간다면, 난 얼마나 부자가 될 수 있을까?">
 <meta property="og:description" content="그때 알았던 걸 지금 알았더라면… 실제 역사로 인생을 다시 살아보는 게임">
 <meta property="og:image" content="https://ssongnarasales-lab.github.io/life2/og.png">
 <meta property="og:url" content="https://ssongnarasales-lab.github.io/life2/">
@@ -399,7 +399,7 @@ function startView(){
   const opt = (from, to, v, suf) => { let o=''; for (let x=from; x<=to; x++) o += `<option value="${x}" ${x===v?'selected':''}>${x}${suf}</option>`; return o; };
   $('#tabs').innerHTML = '';
   $('#app').innerHTML = `<div class="top"><h1>인생 <span>2회차</span></h1></div>
-  <div class="card" style="text-align:center;padding:22px 16px"><div style="font-size:56px">⏪</div><div class="big" style="font-size:24px;margin:6px 0">스무 살로 돌아간다면?</div>
+  <div class="card" style="text-align:center;padding:22px 16px"><div style="font-size:56px">⏪</div><div class="big" style="font-size:22px;margin:6px 0;line-height:1.35">스무 살로 돌아간다면,<br>난 얼마나 부자가 될 수 있을까?</div>
    <div class="mut">그때 알았던 걸 지금 알았더라면… 실제 역사 속에서 인생을 다시 살아봐요</div></div>
   <div class="card"><div class="step">몇 년생이세요?</div>
    <select id="by" onchange="START.y=+this.value;startView()" style="width:100%">${opt(1960,1995,b,'년생')}</select>
