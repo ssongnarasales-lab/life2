@@ -454,7 +454,7 @@ function startView(){
     <button class="btn2 ${endY===2025?'on':''}" onclick="START.end=2025;startView()">📜 역사만<br><span style="font-size:11px;opacity:.8">~2025 · 실제 기록만</span></button></div>
    ${a0 > 20 ? `<div class="mut" style="margin-top:6px;font-size:12px">게임 자료가 1990년부터라 ${a0}살 졸업반으로 시작해요</div>` : ''}
    ${yrs < 20 ? `<div class="mut" style="margin-top:6px;font-size:12px">젊을수록 플레이 기간이 짧아요</div>` : ''}</div>
-  <button class="btn" onclick="fresh(19900101, START.y, String(START.y), START.end || 2035); START=null; tab='play'; render(); scrollTo(0,0)">⏪ 스무 살로 돌아가기</button>${adBox()}`;
+  <button class="btn" onclick="fresh(19900101, START.y, String(START.y), START.end || 2035); START=null; tab='play'; render(); scrollTo(0,0)">⏪ 스무 살로 돌아가기</button>${archive().length?`<div class="card" style="margin-top:12px"><div class="step">📒 지난 인생 ${archive().length}판</div>${archiveView(5)}</div>`:''}${adBox()}`;
 }
 function newLife(){ START = {y: G ? G.birth : 1975, end: G ? G.end : 2035}; startView(); scrollTo(0,0); }
 function render(){
@@ -607,6 +607,7 @@ function advance(){
   const last = p.hist[p.hist.length-1], wr = G.log[0].wr;
   ui = {rolled:false, alloc: E.normAlloc(m.a, G), choice:null, acts:[], work:m.w}; save();
   const r1 = myRank();
+  if (G.over) archiveAdd(lifeSummary());
   const dw = p.wealth - w0, pct = w0 > 0 ? dw / w0 * 100 : 0, bigL = lines.find(l => /합격|불합격|해고|살아남|결혼 ·|아이 탄생|사기 피해/.test(l));
   const bought = m.acts.filter(a=>a[0]==='buy').length, sold = m.acts.filter(a=>a[0]==='sell').length;
   let emo = pct > 40 ? '🚀' : pct > 15 ? '📈' : pct < -15 ? '💥' : pct < 0 ? '📉' : '🙂', title = pct > 40 ? '대박난 한 해!' : pct > 15 ? '잘 굴러간 한 해' : pct < -15 ? '휘청인 한 해' : pct < 0 ? '조금 아쉬운 한 해' : '무난한 한 해';
@@ -649,7 +650,8 @@ function chartSVG(p){
   return s + '</svg>';
 }
 function wealthView(){
-  const p = me();
+  const p = me(), arc = archive();
+  if (arc.length) var arcHtml = `<div class="card"><div class="step">📒 내 인생 보관함 (${arc.length}판)</div>${archiveView()}</div>`;
   let h = `<div class="card"><div class="step">나이별 재산 (로그) · 아래 띠 = 그해 배분</div>${chartSVG(p)}<div class="legend">${E.ASSETS.map(([k,n])=>`<span><i class="dot" style="background:${COL[k]}"></i>${n}</span>`).join('')}<span><span style="color:#d0312d">●</span> 큰 수익 <span style="color:#2563eb">●</span> 큰 손실</span></div></div>`;
   h += `<div class="card hist"><div class="step">연도별 선택과 결과</div>`;
   if (!p.hist.length) h += '<div class="mut">아직 기록이 없어요</div>';
@@ -657,7 +659,7 @@ function wealthView(){
     const pct = x.start ? Math.round(x.gain/x.start*100) : 0;
     h += `<div class="hrow"><div><b>${x.age}살</b><div class="mut" style="font-size:11px">${x.y}</div></div><div>${bar(x.alloc)}<div class="mut" style="font-size:11px;margin-top:2px">${E.NEWSX[x.y-E.Y0][0][2]}</div></div><div style="text-align:right"><b class="${pct>0?'up':pct<0?'dn':''}">${pct>0?'+':''}${pct}%</b><div class="mut" style="font-size:11px">${M(x.end)}</div></div></div>`;
   }
-  return h + '</div>';
+  return h + '</div>' + (arcHtml || '');
 }
 /* ---------- 랭킹 ---------- */
 function rankView(){
@@ -694,6 +696,16 @@ function adBox(){
   return `<div style="margin:16px 0 4px;text-align:center"><iframe src="${src}" width="${CP.width}" height="${CP.height}" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" style="max-width:100%;border:0"></iframe>
     <div class="mut" style="font-size:10.5px;line-height:1.4;margin-top:4px">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div></div>`;
 }
+const ARK = 'd1990_archive';
+function archive(){ try { return JSON.parse(localStorage.getItem(ARK) || '[]'); } catch(e) { return []; } }
+function archiveAdd(rec){ try { const a = archive(); a.unshift(rec); localStorage.setItem(ARK, JSON.stringify(a.slice(0, 60))); } catch(e) {} }
+function archiveView(limit){
+  const a = archive(); if (!a.length) return '<div class="mut">아직 끝낸 판이 없어요. 한 판을 끝까지 살면 여기에 쌓여요.</div>';
+  const best = {}; a.forEach((r,i) => { const k = r.birth+'-'+r.end; if (best[k] === undefined || r.score > a[best[k]].score) best[k] = i; });
+  return a.slice(0, limit || 60).map((r,i) => `<div class="own" style="grid-template-columns:1fr auto"><div><b>${r.birth}년생 · ${r.end>2025?'🔮'+E.FUT[r.sc].emoji+' '+E.FUT[r.sc].name:'📜 역사만'}</b>${best[r.birth+'-'+r.end]===i&&a.filter(x=>x.birth===r.birth&&x.end===r.end).length>1?' <span class="chip" style="font-size:11px;background:#fde68a">🏅 최고 기록</span>':''}<br>
+    <span class="mut">${r.date} · ${r.r}위 · ${M(r.p.wealth)} · ♥${r.p.hearts}${r.best?' · 효자 '+r.best[1]:''}</span></div><button class="btn2" onclick="shareArchived(${i})">📤</button></div>`).join('');
+}
+function shareArchived(i){ const r = archive()[i]; if (r) shareResult(r); }
 function lifeSummary(){
   const p = me(), ms = [], seen = new Set();
   for (const L of [...G.log].reverse()) for (const l of L.lines) {
@@ -711,22 +723,24 @@ function lifeSummary(){
   ms.sort((a,b)=>a[0]-b[0]);
   const sum = {}; for (const x of p.hist) for (const k in x.per) sum[k] = (sum[k]||0) + x.per[k];
   const src = [['labor','월급',p.hist.reduce((a,x)=>a+(x.save||0),0)], ...E.ASSETS.filter(([k])=>sum[k]>0).map(([k,n])=>[k,n,sum[k]])].sort((a,b)=>b[2]-a[2]).slice(0,3);
-  return { p, r: myRank(), ms: ms.slice(0, 6), src, best: E.ASSETS.filter(([k])=>sum[k]>0).sort((a,b)=>sum[b[0]]-sum[a[0]])[0] };
+  const best = E.ASSETS.filter(([k])=>sum[k]>0).sort((a,b)=>sum[b[0]]-sum[a[0]])[0];
+  return { p: { wealth: p.wealth, hearts: p.hearts, hist: p.hist.map(x => ({age: x.age, end: x.end, y: x.y})) }, r: myRank(), ms: ms.slice(0, 6), src, best: best ? [best[0], best[1]] : null,
+    birth: G.birth, end: G.end, sc: G.sc, score: E.score(p), date: (d => `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`)(new Date()) };
 }
 const PUBLIC = /github\.io$/.test(location.hostname) ? location.origin + location.pathname : '';
-function shareText(S){ return `인생 2회차 🎮 ${G.birth}년생으로 스무 살부터 다시 살아봤더니\n순자산 ${M(S.p.wealth)} · 행복 ♥${S.p.hearts} · 21명 중 ${S.r}위${S.best?`\n최고 효자 자산: ${S.best[1]}`:''}\n${S.ms.map(m=>m[0]+' '+m[1]).join(' → ')}\n${G.end>2025?`🔮 내가 산 미래: ${E.FUT[G.sc].emoji} ${E.FUT[G.sc].name}\n`:''}#인생2회차 #그때알았더라면${PUBLIC ? '\n'+PUBLIC : ''}`; }
+function shareText(S){ return `인생 2회차 🎮 ${S.birth}년생으로 스무 살부터 다시 살아봤더니\n순자산 ${M(S.p.wealth)} · 행복 ♥${S.p.hearts} · 21명 중 ${S.r}위${S.best?`\n최고 효자 자산: ${S.best[1]}`:''}\n${S.ms.map(m=>m[0]+' '+m[1]).join(' → ')}\n${S.end>2025?`🔮 내가 산 미래: ${E.FUT[S.sc].emoji} ${E.FUT[S.sc].name}\n`:''}#인생2회차 #그때알았더라면${PUBLIC ? '\n'+PUBLIC : ''}`; }
 function drawCard(S){
   const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   const F = (w,sz) => `${w} ${sz}px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif`;
   x.fillStyle = '#f4f1ea'; x.fillRect(0,0,W,H);
   x.fillStyle = '#fff'; x.beginPath(); x.roundRect(48,48,W-96,H-96,48); x.fill();
   x.textAlign = 'center'; x.fillStyle = '#1d1b18'; x.font = F(900,64); x.fillText('인생 2회차', W/2-60, 150); x.fillStyle = '#c2410c'; x.fillText('⏪', W/2+190, 150);
-  x.fillStyle = '#7a746a'; x.font = F(600,36); x.fillText(`${G.birth}년생, 스무 살로 돌아가 다시 살아봤더니`, W/2, 215);
+  x.fillStyle = '#7a746a'; x.font = F(600,36); x.fillText(`${S.birth}년생, 스무 살로 돌아가 다시 살아봤더니`, W/2, 215);
   x.font = F(400,120); x.fillText(S.r===1?'🏆':S.r===2?'🥈':S.r===3?'🥉':'🎬', W/2, 360);
   x.fillStyle = '#1d1b18'; x.font = F(900,72); x.fillText(`21명 중 ${S.r}위`, W/2, 460);
   x.fillStyle = '#c2410c'; x.font = F(900,96); x.fillText(M(S.p.wealth), W/2, 580);
-  x.fillStyle = '#7a746a'; x.font = F(700,40); x.fillText(`${G.end}년 ${G.end-G.birth}살 순자산 · 행복 ♥${S.p.hearts}`, W/2, 640);
-  if (G.end > 2025) { x.fillStyle = '#c2410c'; x.font = F(800,30); x.fillText(`🔮 내가 산 미래: ${E.FUT[G.sc].emoji} ${E.FUT[G.sc].name}`, W/2, 688); }
+  x.fillStyle = '#7a746a'; x.font = F(700,40); x.fillText(`${S.end}년 ${S.end-S.birth}살 순자산 · 행복 ♥${S.p.hearts}`, W/2, 640);
+  if (S.end > 2025) { x.fillStyle = '#c2410c'; x.font = F(800,30); x.fillText(`🔮 내가 산 미래: ${E.FUT[S.sc].emoji} ${E.FUT[S.sc].name}`, W/2, 688); }
   // path
   x.textAlign = 'left'; x.fillStyle = '#c2410c'; x.font = F(800,34); x.fillText('내 인생 경로', 110, 730);
   S.ms.forEach((m,i) => { const yy = 790 + i*58; x.fillStyle = '#c2410c'; x.beginPath(); x.arc(124, yy-12, 9, 0, 7); x.fill(); if (i < S.ms.length-1){ x.fillRect(122, yy-4, 4, 50); }
@@ -744,8 +758,8 @@ function drawCard(S){
   x.textAlign = 'center'; x.fillStyle = '#1d1b18'; x.font = F(800,34); x.fillText(PUBLIC ? PUBLIC.replace(/^https:\/\//,'').replace(/\/$/,'') : '#인생2회차 · 당신이라면 몇 위?', W/2, 1275);
   return c;
 }
-async function shareResult(){
-  const S = lifeSummary(), c = drawCard(S), text = shareText(S);
+async function shareResult(S){
+  S = S || lifeSummary(); const c = drawCard(S), text = shareText(S);
   const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], 'insaeng2.png', {type:'image/png'});
   try { if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], text}); return; } } catch(e) { if (e && e.name === 'AbortError') return; }
   const url = c.toDataURL('image/png');
