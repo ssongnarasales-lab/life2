@@ -454,7 +454,7 @@ function startView(){
     <button class="btn2 ${endY===2025?'on':''}" onclick="START.end=2025;startView()">📜 역사만<br><span style="font-size:11px;opacity:.8">~2025 · 실제 기록만</span></button></div>
    ${a0 > 20 ? `<div class="mut" style="margin-top:6px;font-size:12px">게임 자료가 1990년부터라 ${a0}살 졸업반으로 시작해요</div>` : ''}
    ${yrs < 20 ? `<div class="mut" style="margin-top:6px;font-size:12px">젊을수록 플레이 기간이 짧아요</div>` : ''}</div>
-  <button class="btn" onclick="fresh(19900101, START.y, String(START.y), START.end || 2035); START=null; tab='play'; render(); scrollTo(0,0)">⏪ 스무 살로 돌아가기</button>`;
+  <button class="btn" onclick="fresh(19900101, START.y, String(START.y), START.end || 2035); START=null; tab='play'; render(); scrollTo(0,0)">⏪ 스무 살로 돌아가기</button>${adBox()}`;
 }
 function newLife(){ START = {y: G ? G.birth : 1975, end: G ? G.end : 2035}; startView(); scrollTo(0,0); }
 function render(){
@@ -687,6 +687,13 @@ function moneySource(p){
     rows.map(([k,n,v]) => `<div style="display:grid;grid-template-columns:110px 1fr 84px;gap:8px;align-items:center;margin:7px 0;font-size:13px"><span>${COL[k]?`<i class="dot" style="background:${COL[k]}"></i> `:''}${n}</span><div style="height:12px;background:var(--line);border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:${Math.abs(v)/mx*100}%;background:${v<0?'var(--dn)':(COL[k]||'var(--ink)')}"></i></div><b style="text-align:right" class="${v<0?'dn':''}">${v>=0?'+':''}${M(v)}</b></div>`).join('') +
     `<div class="mut" style="font-size:11px;margin-top:4px">시작 ${M(start)} → 최종 ${M(p.wealth)} · 부동산은 집값 오른 몫, 대출 이자·결혼·사기 등은 ‘이자·지출 등’에 들어가요</div></div>`;
 }
+const CP = {id:1073168, template:'carousel', trackingCode:'AF8679982', width:360, height:120};
+function adBox(){
+  if (!/github\.io$/.test(location.hostname)) return '';
+  const src = 'https://ads-partners.coupang.com/widgets.html?id=' + CP.id + '&template=' + CP.template + '&trackingCode=' + CP.trackingCode + '&subId=&width=' + CP.width + '&height=' + CP.height + '&tsource=';
+  return `<div style="margin:16px 0 4px;text-align:center"><iframe src="${src}" width="${CP.width}" height="${CP.height}" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" style="max-width:100%;border:0"></iframe>
+    <div class="mut" style="font-size:10.5px;line-height:1.4;margin-top:4px">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div></div>`;
+}
 function lifeSummary(){
   const p = me(), ms = [], seen = new Set();
   for (const L of [...G.log].reverse()) for (const l of L.lines) {
@@ -763,7 +770,7 @@ function endView(){
   <div class="ln"><span>최악의 해</span><b class="dn">${worst.age}살 ${worst.y} ${M(worst.gain)}</b></div>
   </div>${moneySource(p)}<div class="card" style="text-align:center">
   <div class="ln"><span>회귀자 봇(${seer.name})</span><b>${M(seer.wealth)} · ${E.score(seer).toFixed(1)}점</b></div></div>
-  <div class="row"><button class="btn2" onclick="go('wealth')">📊 내 인생 그래프</button><button class="btn2" onclick="newLife()">🔄 3회차 도전</button></div>`;
+  <div class="row"><button class="btn2" onclick="go('wealth')">📊 내 인생 그래프</button><button class="btn2" onclick="newLife()">🔄 3회차 도전</button></div>${adBox()}`;
 }
 
 if (!load()) START = {y: 1975};
