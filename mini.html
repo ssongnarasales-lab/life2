@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>투자만 했다면? · 인생 2회차 미니게임</title>
+<meta property="og:title" content="투자만 했다면? · 인생 2회차 미니게임">
+<meta property="og:description" content="스무 살부터 매년 버튼 하나. 실제 역사 수익률로 내 돈이 어떻게 됐을까?">
+<meta property="og:image" content="https://ssongnarasales-lab.github.io/life2/og.png">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d1b18;--mut:#7a746a;--line:#e4dfd4;--acc:#c2410c;--up:#d0312d;--dn:#2563eb}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#211e18;--ink:#f1ece2;--mut:#a39c8f;--line:#38332a}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:480px;margin:0 auto;padding:12px 12px 28px}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:4px 2px 10px}
+.top h1{font-size:19px;letter-spacing:-.5px}.top h1 span{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.mut{color:var(--mut);font-size:13px}.up{color:var(--up)}.dn{color:var(--dn)}
+.big{font-size:30px;font-weight:900;letter-spacing:-1px}
+.step{font-size:12px;font-weight:800;color:var(--acc);margin-bottom:6px}
+button{font:inherit;border:0;cursor:pointer;color:inherit}
+.btn{width:100%;padding:15px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ab{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;text-align:left;display:flex;gap:10px;align-items:center;transition:transform .08s}
+.ab:active{transform:scale(.96)}.ab .i{font-size:26px}.ab b{display:block;font-size:15px}.ab small{color:var(--mut);font-size:11.5px}
+.ab.lock{opacity:.35;pointer-events:none}
+.res{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pct{font-size:34px;font-weight:900;letter-spacing:-1px}
+.mini{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
+.mini div{border:1px solid var(--line);border-radius:8px;padding:4px 2px;text-align:center;font-size:11px}
+.mini div.me{border:2px solid var(--acc)}.mini b{display:block;font-size:12px}
+select{font:inherit;font-size:17px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}.row:last-child{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.chips span{font-size:15px;line-height:1}
+.pop{animation:pop .35s}@keyframes pop{from{transform:scale(.9);opacity:.3}}
+svg text{fill:var(--mut);font-size:10px}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const D = {"stock":[-23.5,-12.2,11.1,27.7,18.6,-14.1,-26.2,-42.2,49.5,82.8,-50.9,37.5,-9.5,29.2,10.5,54,4,32.3,-40.7,49.7,21.9,-11,9.4,0.7,-4.8,2.4,3.3,21.8,-17.3,7.7,30.8,3.6,-24.9,18.7,-9.6,75.6],"gold":[3.2,-4.6,-3,20.4,-4.3,-1.1,4.2,56.6,-29.1,-5.8,5.3,6.3,11,22.2,-8.8,15.2,13.3,31.8,42.3,15.1,25.9,12.9,-1.7,-28.8,1.7,-3.8,11.7,0.2,2.7,22.9,17.4,5.6,5.7,16.2,44.1,63.4],"usd":[5.5,6.4,3.4,2.5,-2.3,-2.1,9.2,100,-28.8,-5.8,11.5,3.7,-9.7,0.5,-13.2,-2.4,-7.9,0.6,34.9,-7.8,-2.8,2.5,-8.2,-0.8,3.4,7.2,2.9,-11.3,4.3,3.8,-6,9.4,6,2.4,14.5,-2.3],"coin":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-56.1,44.1,130.4,1202.6,-72.4,99.6,279,74.7,-62.1,161.7,153.1,-7.2],"dep":[10,10,10,8.6,8.5,8.8,8,11,13,6.2,7,5.5,4.7,4.1,3.7,3.6,4.4,5,5.6,3.2,3.2,3.7,3.4,2.7,2.4,1.7,1.5,1.6,2,1.7,0.9,1,2.8,3.7,3.4,2.6],"bond":[16.5,18.9,16.2,12.6,12.9,13.8,11.9,13.4,15.1,8.9,9.4,7.1,6.6,5.4,4.7,4.7,5.2,5.7,7,5.8,4.7,4.4,3.8,3.2,2.9,2.1,1.9,2.3,2.6,1.9,2.2,2.1,4.1,4.7,3.9,3],"gn":[38.9,-5.1,-5.4,-2.6,2.2,0.4,4.8,5.4,-13.5,15.3,5,22,35.2,14.3,-1.3,13.5,27.6,0.5,-1.9,3.9,-1.8,-0.6,-5.1,-1.6,1.3,6,4.7,5.7,14.3,11,23,13,-22,9.6,7.1,12],"bd":[null,3.4,-13.1,-2.1,-1.1,-1.2,5.5,9.4,-13.1,11.4,-1.4,14,26.9,22.4,-4.6,25.9,24.5,-2.7,-9.9,0.9,-4.2,0.1,-6.8,-1.6,4.4,3.8,3,6.5,20.8,0.9,24,31,-22,5.8,1.9,2.7],"ic":[18.6,-1.9,-4.9,-0.1,2.1,2.4,3.7,7.2,-16.1,11.8,2.6,26.3,25,6,-3,0,12.2,9.9,10.5,-0.7,-2.8,-2,-4.5,-1.8,2.3,7,2.7,1.5,0.2,-0.2,14,35,-22,2.3,2,-0.6],"bs":[43.8,-6.7,-11.4,-5.7,-0.5,-0.1,0.2,-2.4,-12.2,7.9,3.1,13.7,16,8.9,-2,-0.6,-0.7,0.7,4.1,6,16.6,22.4,-0.7,-0.8,1.5,5.6,4,1.9,-2,1,17,11,-13,-0.7,-2.5,-0.1],"news":[["정치","1월","3당 합당, 민자당 출범"],["세계","1월","걸프전 발발"],["경제","1월","외국인 주식 직접투자 허용"],["정치","2월","문민정부 출범"],["정치","7월","김일성 사망"],["사회","6월","삼풍백화점 붕괴"],["사회","9월","강릉 무장공비 침투"],["경제","1월","한보철강 부도"],["사회","1월","금 모으기 운동"],["경제","7월","코스피 1000 회복, 벤처 열풍"],["정치","6월","첫 남북정상회담"],["사회","3월","인천공항 개항"],["사회","6월","한일 월드컵 4강"],["사회","2월","대구 지하철 참사"],["정치","3~5월","대통령 탄핵소추 → 헌재 기각"],["경제","연중","적립식 펀드 열풍"],["경제","5월","버블세븐 집값 폭등"],["경제","7월","코스피 2000 첫 돌파"],["사회","5~6월","광우병 촛불집회"],["정치","5월","노무현 전 대통령 서거"],["정치","3월","천안함 피격"],["경제","2월","저축은행 영업정지 사태"],["사회","7월","세종시 출범 · 강남스타일"],["정치","2월","북한 3차 핵실험"],["사회","4월","세월호 참사"],["사회","5월","메르스 사태"],["사회","3월","알파고 vs 이세돌"],["정치","3월","대통령 파면 · 5월 문재인 정부 출범"],["정치","4월","판문점 남북정상회담 · 6월 북미회담"],["사회","5월","기생충 칸 황금종려상"],["사회","1~3월","코로나19 팬데믹"],["경제","1월","코스피 3000 돌파, 영끌·코인 불장"],["세계","2월","러시아 우크라이나 침공"],["세계","3월","미국 SVB 은행 파산"],["사회","10월","한강 노벨문학상"],["정치","4월","대통령 파면 · 6월 이재명 정부 출범"]],"news89":["경제","3월","코스피 1000 첫 돌파"]};
+const Y0 = 1990, Y1 = 2025, N = Y1 - Y0 + 1;
+const A = [
+ ['dep','💰','예금','안전, 이자만'],['bond','📜','채권','예금보다 조금 더'],['stock','📈','주식','코스피'],['gold','🥇','금','위기에 강함'],
+ ['usd','💵','달러','환율 오르면 이득'],['coin','🪙','코인','2014년부터'],['gn','🏙️','강남 아파트','서울 핵심'],['bd','🌳','분당 아파트','1991년 입주'],
+ ['bs','🌊','부산 아파트','지방 대표'],['ic','✈️','인천 아파트','수도권 서쪽']];
+const AK = Object.fromEntries(A.map(a => [a[0], a]));
+const M = v => { const n = v < 0; v = Math.abs(Math.round(v)); let s; if (v >= 1e8) { const j = Math.floor(v/1e8), e = Math.round(v%1e8/10000); s = j.toLocaleString('ko-KR') + '조' + (e ? ' ' + e.toLocaleString('ko-KR') + '억' : ''); } else if (v >= 10000) { let e = Math.floor(v/10000), m = Math.round(v%10000/100)*100; if (m >= 10000) { e++; m = 0; } s = e.toLocaleString('ko-KR') + '억' + (m && e < 100 ? ' ' + m.toLocaleString('ko-KR') + '만' : ''); } else s = v.toLocaleString('ko-KR') + '만'; return (n ? '−' : '') + s; };
+const f = y => Math.pow(1.045, y - Y0), SAVE = y => Math.round(500 * f(y) / 10) * 10, START = 1000;
+const ret = (k, i) => D[k][i];
+const open = (k, i) => ret(k, i) !== null && ret(k, i) !== undefined;
+const pc = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+let S = null, BIRTH = 1975;
+function save(){ try { localStorage.setItem('mini1990', JSON.stringify(S)); } catch(e) {} }
+function load(){ try { const s = JSON.parse(localStorage.getItem('mini1990') || 'null'); if (s && s.v === 1) S = s; } catch(e) {} }
+function startGame(){ const s0 = Math.max(0, BIRTH + 20 - Y0); S = { v: 1, birth: BIRTH, s0, i: s0, w: Math.round(START * f(Y0 + s0) / 10) * 10, picks: [], ws: [], last: null }; save(); render(); }
+function sim(rule){ // 비교용: 같은 저축으로 규칙대로 투자
+  let w = Math.round(START * f(Y0 + S.s0) / 10) * 10;
+  for (let i = S.s0; i < N; i++) { const k = rule(i); w = w * (1 + ret(k, i) / 100) + SAVE(Y0 + i); } return w; }
+const bestAt = i => A.filter(a => open(a[0], i)).reduce((b, a) => ret(a[0], i) > ret(b[0], i) ? a : b)[0];
+function pick(k){
+  const i = S.i, r = ret(k, i), before = S.w, gain = before * r / 100, sv = SAVE(Y0 + i);
+  S.w = Math.round((before + gain + sv) / 10) * 10; S.picks.push(k); S.ws.push(S.w);
+  S.last = { i, k, r, gain: Math.round(gain), sv, best: bestAt(i) }; S.i++; save(); render(); window.scrollTo(0, 0);
+}
+function render(){
+  const app = document.getElementById('app');
+  if (!S) return app.innerHTML = startView();
+  if (S.i >= N) return app.innerHTML = endView();
+  app.innerHTML = playView();
+}
+function startView(){
+  let o = ''; for (let y = 1960; y <= 1995; y++) o += `<option ${y===BIRTH?'selected':''}>${y}</option>`;
+  const s0 = Math.max(Y0, BIRTH + 20);
+  return `<div class="top"><h1>투자만 <span>했다면?</span></h1><span class="mut">인생 2회차 미니게임</span></div>
+  <div class="card" style="text-align:center;padding:22px 14px"><div style="font-size:54px">💸</div><div class="big" style="font-size:22px;line-height:1.35;margin:6px 0">스무 살부터 투자만 했다면<br>지금 얼마가 됐을까?</div>
+  <div class="mut">매년 버튼 하나만 누르면 그해 돈 전부를 거기에 넣어요.<br>수익률은 전부 실제 역사 기록이에요.</div></div>
+  <div class="card"><div class="step">몇 년생이세요?</div><select onchange="BIRTH=+this.value;render()">${o}</select>
+  <div style="margin-top:10px;font-size:14.5px;line-height:1.7">🎂 <b>${s0}년 ${s0-BIRTH}살</b>, ${M(Math.round(START*f(s0)/10)*10)}으로 시작<br>💼 매년 월급에서 ${M(SAVE(s0))}씩 저축 (물가 따라 증가)<br>🏁 <b>2025년 ${2025-BIRTH}살</b>까지 ${2025-s0+1}번 선택</div></div>
+  <button class="btn" onclick="startGame()">💸 시작하기</button>${adBox()}`;
+}
+function playView(){
+  const i = S.i, y = Y0 + i, L = S.last, n = i ? D.news[i-1] : D.news89;
+  let h = `<div class="top"><h1>투자만 <span>했다면?</span></h1><b>${y}년 · ${y - S.birth}살 <span class="mut">${i - S.s0 + 1}/${N - S.s0}</span></b></div>`;
+  if (L) { const a = AK[L.k], b = AK[L.best];
+    h += `<div class="card pop"><div class="res"><div><div class="mut">${Y0 + L.i}년 ${a[1]} ${a[2]}</div><div class="pct ${L.r>0?'up':L.r<0?'dn':''}">${pc(L.r)}</div></div>
+      <div style="text-align:right"><div class="mut">${L.gain>=0?'+':''}${M(L.gain)} · 저축 +${M(L.sv)}</div><div class="big">${M(S.w)}</div></div></div>
+      ${L.best !== L.k ? `<div class="mut" style="margin-top:6px">그해 최고는 ${b[1]} ${b[2]} ${pc(ret(L.best, L.i))}</div>` : `<div class="up" style="margin-top:6px;font-weight:800">🎯 그해 최고의 선택!</div>`}
+      <div class="mini">${A.map(a => { const v = ret(a[0], L.i); return `<div class="${a[0]===L.k?'me':''}">${a[1]}<b class="${v>0?'up':v<0?'dn':''}">${v===null?'—':(v>0?'+':'')+Math.round(v)}</b></div>`; }).join('')}</div></div>`;
+  } else h += `<div class="card"><div class="mut">내 돈</div><div class="big">${M(S.w)}</div></div>`;
+  h += `<div class="card"><div class="step">📰 지난해 ${y-1}년</div><div style="font-weight:800">${n[1]} · ${n[2]}</div></div>
+   <div class="step" style="margin:4px 2px 8px">${y}년, 전 재산을 어디에?</div><div class="grid">` +
+   A.map(([k, ic, nm, ds]) => `<button class="ab ${open(k, i) ? '' : 'lock'}" onclick="pick('${k}')"><span class="i">${ic}</span><span><b>${nm}</b><small>${open(k, i) ? ds : '아직 없음'}</small></span></button>`).join('') + `</div>`;
+  return h;
+}
+function chart(){
+  const W = 440, H = 150, ws = [Math.round(START*f(Y0+S.s0)/10)*10, ...S.ws], lg = v => Math.log10(Math.max(v, 100)), lo = lg(Math.min(...ws)), hi = lg(Math.max(...ws));
+  const X = j => 8 + (W - 16) * j / (ws.length - 1), Yv = v => H - 18 - (H - 30) * (lg(v) - lo) / Math.max(.01, hi - lo);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><polyline fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" points="${ws.map((v,j)=>X(j)+','+Yv(v)).join(' ')}"/>
+   <text x="8" y="${H-2}">${S.s0+Y0-S.birth}살</text><text x="${W-8}" y="${H-2}" text-anchor="end">${2025-S.birth}살</text></svg>`;
+}
+function endView(){
+  const me = S.w, cmp = [['💰 예금만', sim(()=>'dep')], ['📈 주식만', sim(()=>'stock')], ['🏙️ 강남만', sim(()=>'gn')], ['🥇 금만', sim(()=>'gold')], ['🎯 매년 최고만 (신의 손)', sim(bestAt)], ['😵 매년 최악만', sim(i => A.filter(a=>open(a[0],i)).reduce((b,a)=>ret(a[0],i)<ret(b[0],i)?a:b)[0])]];
+  const all = [['🙋 나', me], ...cmp].sort((a,b)=>b[1]-a[1]), rank = all.findIndex(x=>x[0]==='🙋 나') + 1;
+  const hits = S.picks.filter((k, j) => k === bestAt(S.s0 + j)).length, cnt = {}; S.picks.forEach(k => cnt[k] = (cnt[k]||0) + 1);
+  const fav = Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0];
+  return `<div class="top"><h1>투자만 <span>했다면?</span></h1><span class="mut">결과</span></div>
+  <div class="card" style="text-align:center"><div class="mut">${S.birth}년생 · 2025년 ${2025-S.birth}살</div><div style="font-size:52px;margin:4px 0">${rank<=2?'🏆':rank<=4?'😎':'😅'}</div>
+   <div class="big" style="color:var(--acc);font-size:36px">${M(me)}</div><div class="mut" style="margin-top:4px">${N-S.s0}번 중 그해 최고를 ${hits}번 맞힘 · 최애 자산 ${AK[fav][1]} ${AK[fav][2]}</div>
+   ${chart()}<div class="chips" style="justify-content:center">${S.picks.map(k=>`<span title="${AK[k][2]}">${AK[k][1]}</span>`).join('')}</div></div>
+  <div class="card"><div class="step">같은 저축으로 다르게 했다면</div>${all.map(([n,v])=>`<div class="row" style="${n==='🙋 나'?'font-weight:900;color:var(--acc)':''}"><span>${n}</span><b>${M(v)}</b></div>`).join('')}</div>
+  <button class="btn" onclick="share()">📤 결과 공유하기</button><div style="height:8px"></div>
+  <button class="btn" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" onclick="S=null;save();render()">🔄 다시 하기</button>
+  <div class="mut" style="margin-top:12px;font-size:11px;line-height:1.5">수익률: 코스피 연말 종가, 금·달러·비트코인은 원화 환산 연말가, 아파트는 KB 아파트 매매가격지수(1990~2018, 분당은 2002년까지 성남 주택종합)·한국부동산원 실거래가지수(2019~2025, 강남=서울·분당=경기 단위), 예금·채권은 근사 금리. 세금·수수료·대출은 빼고 계산했어요. 투자 권유가 아닌 게임이에요.</div>${adBox()}`;
+}
+function shareText(){ return `💸 투자만 했다면? ${S.birth}년생, 스무 살부터 매년 버튼 하나로\n2025년 ${2025-S.birth}살에 ${M(S.w)} 만들었어요\n${S.picks.map(k=>AK[k][1]).join('')}\n#인생2회차 #투자만했다면${/github\.io$/.test(location.hostname)?'\n'+location.origin+location.pathname:''}`; }
+async function share(){ const t = shareText(); try { if (navigator.share) { await navigator.share({ text: t }); return; } } catch(e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(t); alertMsg('결과 문구를 복사했어요. 스레드·카톡에 붙여넣어요'); } catch(e) { prompt('아래 문구를 복사하세요', t); } }
+function alertMsg(m){ const d = document.createElement('div'); d.textContent = m; d.style.cssText = 'position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#1d1b18;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:9'; document.body.appendChild(d); setTimeout(() => d.remove(), 2000); }
+function adBox(){ if (!/github\.io$/.test(location.hostname)) return '';
+  return `<div style="margin:16px 0 0;text-align:center"><iframe src="https://ads-partners.coupang.com/widgets.html?id=1073168&template=carousel&trackingCode=AF8679982&subId=&width=360&height=120&tsource=" width="360" height="120" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" style="max-width:100%;border:0"></iframe><div class="mut" style="font-size:10.5px;margin-top:4px">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div></div>`; }
+load(); if (S) BIRTH = S.birth; render();
+</script></body></html>
