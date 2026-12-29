@@ -34,7 +34,7 @@ select{font:inherit;font-size:17px;width:100%;padding:12px;border-radius:12px;bo
 svg text{fill:var(--mut);font-size:10px}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
-const D = {"stock":[-23.5,-12.2,11.1,27.7,18.6,-14.1,-26.2,-42.2,49.5,82.8,-50.9,37.5,-9.5,29.2,10.5,54,4,32.3,-40.7,49.7,21.9,-11,9.4,0.7,-4.8,2.4,3.3,21.8,-17.3,7.7,30.8,3.6,-24.9,18.7,-9.6,75.6],"gold":[3.2,-4.6,-3,20.4,-4.3,-1.1,4.2,56.6,-29.1,-5.8,5.3,6.3,11,22.2,-8.8,15.2,13.3,31.8,42.3,15.1,25.9,12.9,-1.7,-28.8,1.7,-3.8,11.7,0.2,2.7,22.9,17.4,5.6,5.7,16.2,44.1,63.4],"usd":[5.5,6.4,3.4,2.5,-2.3,-2.1,9.2,100,-28.8,-5.8,11.5,3.7,-9.7,0.5,-13.2,-2.4,-7.9,0.6,34.9,-7.8,-2.8,2.5,-8.2,-0.8,3.4,7.2,2.9,-11.3,4.3,3.8,-6,9.4,6,2.4,14.5,-2.3],"coin":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-56.1,44.1,130.4,1202.6,-72.4,99.6,279,74.7,-62.1,161.7,153.1,-7.2],"dep":[10,10,10,8.6,8.5,8.8,8,11,13,6.2,7,5.5,4.7,4.1,3.7,3.6,4.4,5,5.6,3.2,3.2,3.7,3.4,2.7,2.4,1.7,1.5,1.6,2,1.7,0.9,1,2.8,3.7,3.4,2.6],"bond":[16.5,18.9,16.2,12.6,12.9,13.8,11.9,13.4,15.1,8.9,9.4,7.1,6.6,5.4,4.7,4.7,5.2,5.7,7,5.8,4.7,4.4,3.8,3.2,2.9,2.1,1.9,2.3,2.6,1.9,2.2,2.1,4.1,4.7,3.9,3],"gn":[38.9,-5.1,-5.4,-2.6,2.2,0.4,4.8,5.4,-13.5,15.3,5,22,35.2,14.3,-1.3,13.5,27.6,0.5,-1.9,3.9,-1.8,-0.6,-5.1,-1.6,1.3,6,4.7,5.7,14.3,11,23,13,-22,9.6,7.1,12],"bd":[null,3.4,-13.1,-2.1,-1.1,-1.2,5.5,9.4,-13.1,11.4,-1.4,14,26.9,22.4,-4.6,25.9,24.5,-2.7,-9.9,0.9,-4.2,0.1,-6.8,-1.6,4.4,3.8,3,6.5,20.8,0.9,24,31,-22,5.8,1.9,2.7],"ic":[18.6,-1.9,-4.9,-0.1,2.1,2.4,3.7,7.2,-16.1,11.8,2.6,26.3,25,6,-3,0,12.2,9.9,10.5,-0.7,-2.8,-2,-4.5,-1.8,2.3,7,2.7,1.5,0.2,-0.2,14,35,-22,2.3,2,-0.6],"bs":[43.8,-6.7,-11.4,-5.7,-0.5,-0.1,0.2,-2.4,-12.2,7.9,3.1,13.7,16,8.9,-2,-0.6,-0.7,0.7,4.1,6,16.6,22.4,-0.7,-0.8,1.5,5.6,4,1.9,-2,1,17,11,-13,-0.7,-2.5,-0.1],"news":[["정치","1월","3당 합당, 민자당 출범"],["세계","1월","걸프전 발발"],["경제","1월","외국인 주식 직접투자 허용"],["정치","2월","문민정부 출범"],["정치","7월","김일성 사망"],["사회","6월","삼풍백화점 붕괴"],["사회","9월","강릉 무장공비 침투"],["경제","1월","한보철강 부도"],["사회","1월","금 모으기 운동"],["경제","7월","코스피 1000 회복, 벤처 열풍"],["정치","6월","첫 남북정상회담"],["사회","3월","인천공항 개항"],["사회","6월","한일 월드컵 4강"],["사회","2월","대구 지하철 참사"],["정치","3~5월","대통령 탄핵소추 → 헌재 기각"],["경제","연중","적립식 펀드 열풍"],["경제","5월","버블세븐 집값 폭등"],["경제","7월","코스피 2000 첫 돌파"],["사회","5~6월","광우병 촛불집회"],["정치","5월","노무현 전 대통령 서거"],["정치","3월","천안함 피격"],["경제","2월","저축은행 영업정지 사태"],["사회","7월","세종시 출범 · 강남스타일"],["정치","2월","북한 3차 핵실험"],["사회","4월","세월호 참사"],["사회","5월","메르스 사태"],["사회","3월","알파고 vs 이세돌"],["정치","3월","대통령 파면 · 5월 문재인 정부 출범"],["정치","4월","판문점 남북정상회담 · 6월 북미회담"],["사회","5월","기생충 칸 황금종려상"],["사회","1~3월","코로나19 팬데믹"],["경제","1월","코스피 3000 돌파, 영끌·코인 불장"],["세계","2월","러시아 우크라이나 침공"],["세계","3월","미국 SVB 은행 파산"],["사회","10월","한강 노벨문학상"],["정치","4월","대통령 파면 · 6월 이재명 정부 출범"]],"news89":["경제","3월","코스피 1000 첫 돌파"]};
+const D = {"stock":[-23.5,-12.2,11.1,27.7,18.6,-14.1,-26.2,-42.2,49.5,82.8,-50.9,37.5,-9.5,29.2,10.5,54,4,32.3,-40.7,49.7,21.9,-11,9.4,0.7,-4.8,2.4,3.3,21.8,-17.3,7.7,30.8,3.6,-24.9,18.7,-9.6,75.6],"gold":[3.2,-4.6,-3,20.4,-4.3,-1.1,4.2,56.6,-29.1,-5.8,5.3,6.3,11,22.2,-8.8,15.2,13.3,31.8,42.3,15.1,25.9,12.9,-1.7,-28.8,1.7,-3.8,11.7,0.2,2.7,22.9,17.4,5.6,5.7,16.2,44.1,63.4],"usd":[5.5,6.4,3.4,2.5,-2.3,-2.1,9.2,100,-28.8,-5.8,11.5,3.7,-9.7,0.5,-13.2,-2.4,-7.9,0.6,34.9,-7.8,-2.8,2.5,-8.2,-0.8,3.4,7.2,2.9,-11.3,4.3,3.8,-6,9.4,6,2.4,14.5,-2.3],"coin":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-56.1,44.1,130.4,1202.6,-72.4,99.6,279,74.7,-62.1,161.7,153.1,-7.2],"dep":[10,10,10,8.6,8.5,8.8,8,11,13,6.2,7,5.5,4.7,4.1,3.7,3.6,4.4,5,5.6,3.2,3.2,3.7,3.4,2.7,2.4,1.7,1.5,1.6,2,1.7,0.9,1,2.8,3.7,3.4,2.6],"bond":[16.5,18.9,16.2,12.6,12.9,13.8,11.9,13.4,15.1,8.9,9.4,7.1,6.6,5.4,4.7,4.7,5.2,5.7,7,5.8,4.7,4.4,3.8,3.2,2.9,2.1,1.9,2.3,2.6,1.9,2.2,2.1,4.1,4.7,3.9,3],"gn":[38.9,-5.1,-5.4,-2.6,2.2,0.4,4.8,5.4,-13.5,15.3,5,22,35.2,14.3,-1.3,13.5,27.6,0.5,-1.9,3.9,-1.8,-0.6,-5.1,-1.6,1.3,6,4.7,5.7,14.3,11,23,13,-22,9.6,7.1,12],"bd":[null,3.4,-13.1,-2.1,-1.1,-1.2,5.5,9.4,-13.1,11.4,-1.4,14,26.9,22.4,-4.6,25.9,24.5,-2.7,-9.9,0.9,-4.2,0.1,-6.8,-1.6,4.4,3.8,3,6.5,20.8,0.9,24,31,-22,5.8,1.9,2.7],"ic":[18.6,-1.9,-4.9,-0.1,2.1,2.4,3.7,7.2,-16.1,11.8,2.6,26.3,25,6,-3,0,12.2,9.9,10.5,-0.7,-2.8,-2,-4.5,-1.8,2.3,7,2.7,1.5,0.2,-0.2,14,35,-22,2.3,2,-0.6],"bs":[43.8,-6.7,-11.4,-5.7,-0.5,-0.1,0.2,-2.4,-12.2,7.9,3.1,13.7,16,8.9,-2,-0.6,-0.7,0.7,4.1,6,16.6,22.4,-0.7,-0.8,1.5,5.6,4,1.9,-2,1,17,11,-13,-0.7,-2.5,-0.1],"news":[["정치","1월","3당 합당, 민자당 출범"],["세계","1월","걸프전 발발"],["경제","1월","외국인 주식 직접투자 허용"],["정치","2월","문민정부 출범"],["정치","7월","김일성 사망"],["사회","6월","삼풍백화점 붕괴"],["사회","9월","강릉 무장공비 침투"],["경제","1월","한보철강 부도"],["사회","1월","금 모으기 운동"],["경제","7월","코스피 1000 회복, 벤처 열풍"],["정치","6월","첫 남북정상회담"],["사회","3월","인천공항 개항"],["사회","6월","한일 월드컵 4강"],["사회","2월","대구 지하철 참사"],["정치","3~5월","대통령 탄핵소추 → 헌재 기각"],["경제","연중","적립식 펀드 열풍"],["경제","5월","버블세븐 집값 폭등"],["경제","7월","코스피 2000 첫 돌파"],["사회","5~6월","광우병 촛불집회"],["정치","5월","노무현 전 대통령 서거"],["정치","3월","천안함 피격"],["경제","2월","저축은행 영업정지 사태"],["사회","7월","세종시 출범 · 강남스타일"],["정치","2월","북한 3차 핵실험"],["사회","4월","세월호 참사"],["사회","5월","메르스 사태"],["사회","3월","알파고 vs 이세돌"],["정치","3월","대통령 파면 · 5월 문재인 정부 출범"],["정치","4월","판문점 남북정상회담 · 6월 북미회담"],["사회","5월","기생충 칸 황금종려상"],["사회","1~3월","코로나19 팬데믹"],["경제","1월","코스피 3000 돌파, 영끌·코인 불장"],["세계","2월","러시아 우크라이나 침공"],["세계","3월","미국 SVB 은행 파산"],["사회","10월","한강 노벨문학상"],["정치","4월","대통령 파면 · 6월 이재명 정부 출범"]],"news89":["경제","3월","코스피 1000 첫 돌파"],"p0":{"gn":18750,"bd":28410,"ic":10030,"bs":11270},"open":{"gn":1990,"bd":1991,"ic":1990,"bs":1990}};
 const Y0 = 1990, Y1 = 2025, N = Y1 - Y0 + 1;
 const A = [
  ['dep','💰','예금','안전, 이자만'],['bond','📜','채권','예금보다 조금 더'],['stock','📈','주식','코스피'],['gold','🥇','금','위기에 강함'],
@@ -44,20 +44,34 @@ const AK = Object.fromEntries(A.map(a => [a[0], a]));
 const M = v => { const n = v < 0; v = Math.abs(Math.round(v)); let s; if (v >= 1e8) { const j = Math.floor(v/1e8), e = Math.round(v%1e8/10000); s = j.toLocaleString('ko-KR') + '조' + (e ? ' ' + e.toLocaleString('ko-KR') + '억' : ''); } else if (v >= 10000) { let e = Math.floor(v/10000), m = Math.round(v%10000/100)*100; if (m >= 10000) { e++; m = 0; } s = e.toLocaleString('ko-KR') + '억' + (m && e < 100 ? ' ' + m.toLocaleString('ko-KR') + '만' : ''); } else s = v.toLocaleString('ko-KR') + '만'; return (n ? '−' : '') + s; };
 const f = y => Math.pow(1.045, y - Y0), SAVE = y => Math.round(500 * f(y) / 10) * 10, START = 1000;
 const ret = (k, i) => D[k][i];
+const HOUSE = ['gn','bd','bs','ic'], LTV = 0.6;
+const PR = {}; for (const k of HOUSE) { const a = Array(N + 1).fill(null), i0 = D.open[k] - Y0; a[i0] = D.p0[k]; for (let i = i0; i < N; i++) a[i + 1] = a[i] * (1 + D[k][i] / 100); PR[k] = a; }
+const price = (k, i) => PR[k][i];
+const need = (k, i) => Math.round(price(k, i) * (1 - LTV) / 10) * 10;
+const loanRate = i => D.dep[i] + 2;
+const canBuy = (k, i, w) => !HOUSE.includes(k) || w >= need(k, i);
+function step(k, i, w){
+  if (!HOUSE.includes(k)) return w * ret(k, i) / 100;
+  const P = price(k, i), debt = Math.max(0, P - w), extra = Math.max(0, w - P);
+  return P * ret(k, i) / 100 - debt * loanRate(i) / 100 + extra * D.dep[i] / 100;
+}
 const open = (k, i) => ret(k, i) !== null && ret(k, i) !== undefined;
 const pc = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
 let S = null, BIRTH = 1975;
 function save(){ try { localStorage.setItem('mini1990', JSON.stringify(S)); } catch(e) {} }
-function load(){ try { const s = JSON.parse(localStorage.getItem('mini1990') || 'null'); if (s && s.v === 1) S = s; } catch(e) {} }
-function startGame(){ const s0 = Math.max(0, BIRTH + 20 - Y0); S = { v: 1, birth: BIRTH, s0, i: s0, w: Math.round(START * f(Y0 + s0) / 10) * 10, picks: [], ws: [], last: null }; save(); render(); }
+function load(){ try { const s = JSON.parse(localStorage.getItem('mini1990') || 'null'); if (s && s.v === 2) S = s; } catch(e) {} }
+function startGame(){ const s0 = Math.max(0, BIRTH + 20 - Y0); S = { v: 2, birth: BIRTH, s0, i: s0, w: Math.round(START * f(Y0 + s0) / 10) * 10, picks: [], ws: [], last: null }; save(); render(); }
 function sim(rule){ // 비교용: 같은 저축으로 규칙대로 투자
   let w = Math.round(START * f(Y0 + S.s0) / 10) * 10;
-  for (let i = S.s0; i < N; i++) { const k = rule(i); w = w * (1 + ret(k, i) / 100) + SAVE(Y0 + i); } return w; }
-const bestAt = i => A.filter(a => open(a[0], i)).reduce((b, a) => ret(a[0], i) > ret(b[0], i) ? a : b)[0];
+  for (let i = S.s0; i < N; i++) { let k = rule(i, w); if (!open(k, i) || !canBuy(k, i, w)) k = 'dep'; w = w + step(k, i, w) + SAVE(Y0 + i); } return w; }
+const okList = (i, w) => A.filter(a => open(a[0], i) && canBuy(a[0], i, w));
+const bestAt = (i, w) => okList(i, w).reduce((b, a) => step(a[0], i, w) > step(b[0], i, w) ? a : b)[0];
+const worstAt = (i, w) => okList(i, w).reduce((b, a) => step(a[0], i, w) < step(b[0], i, w) ? a : b)[0];
 function pick(k){
-  const i = S.i, r = ret(k, i), before = S.w, gain = before * r / 100, sv = SAVE(Y0 + i);
-  S.w = Math.round((before + gain + sv) / 10) * 10; S.picks.push(k); S.ws.push(S.w);
-  S.last = { i, k, r, gain: Math.round(gain), sv, best: bestAt(i) }; S.i++; save(); render(); window.scrollTo(0, 0);
+  const i = S.i, before = S.w; if (!canBuy(k, i, before)) return;
+  const gain = step(k, i, before), r = before > 0 ? gain / before * 100 : 0, sv = SAVE(Y0 + i), best = bestAt(i, before);
+  S.w = Math.round((before + gain + sv) / 10) * 10; S.picks.push(k); S.ws.push(S.w); S.bestPicks = (S.bestPicks || []).concat(best === k ? 1 : 0);
+  S.last = { i, k, r, gain: Math.round(gain), sv, best, bestR: step(best, i, before) / before * 100, house: HOUSE.includes(k) ? { P: Math.round(price(k, i)/10)*10, debt: Math.round(Math.max(0, price(k, i) - before)/10)*10 } : null }; S.i++; save(); render(); window.scrollTo(0, 0);
 }
 function render(){
   const app = document.getElementById('app');
@@ -81,12 +95,16 @@ function playView(){
   if (L) { const a = AK[L.k], b = AK[L.best];
     h += `<div class="card pop"><div class="res"><div><div class="mut">${Y0 + L.i}년 ${a[1]} ${a[2]}</div><div class="pct ${L.r>0?'up':L.r<0?'dn':''}">${pc(L.r)}</div></div>
       <div style="text-align:right"><div class="mut">${L.gain>=0?'+':''}${M(L.gain)} · 저축 +${M(L.sv)}</div><div class="big">${M(S.w)}</div></div></div>
-      ${L.best !== L.k ? `<div class="mut" style="margin-top:6px">그해 최고는 ${b[1]} ${b[2]} ${pc(ret(L.best, L.i))}</div>` : `<div class="up" style="margin-top:6px;font-weight:800">🎯 그해 최고의 선택!</div>`}
+      ${L.house ? `<div class="mut" style="margin-top:4px">집값 ${M(L.house.P)}${L.house.debt ? ` · 대출 ${M(L.house.debt)} 이자 ${loanRate(L.i).toFixed(1)}%` : ''} · 집값 ${pc(ret(L.k, L.i))}</div>` : ''}
+      ${L.best !== L.k ? `<div class="mut" style="margin-top:6px">살 수 있던 것 중 최고는 ${b[1]} ${b[2]} ${pc(L.bestR)}</div>` : `<div class="up" style="margin-top:6px;font-weight:800">🎯 그해 최고의 선택!</div>`}
       <div class="mini">${A.map(a => { const v = ret(a[0], L.i); return `<div class="${a[0]===L.k?'me':''}">${a[1]}<b class="${v>0?'up':v<0?'dn':''}">${v===null?'—':(v>0?'+':'')+Math.round(v)}</b></div>`; }).join('')}</div></div>`;
   } else h += `<div class="card"><div class="mut">내 돈</div><div class="big">${M(S.w)}</div></div>`;
   h += `<div class="card"><div class="step">📰 지난해 ${y-1}년</div><div style="font-weight:800">${n[1]} · ${n[2]}</div></div>
    <div class="step" style="margin:4px 2px 8px">${y}년, 전 재산을 어디에?</div><div class="grid">` +
-   A.map(([k, ic, nm, ds]) => `<button class="ab ${open(k, i) ? '' : 'lock'}" onclick="pick('${k}')"><span class="i">${ic}</span><span><b>${nm}</b><small>${open(k, i) ? ds : '아직 없음'}</small></span></button>`).join('') + `</div>`;
+   A.map(([k, ic, nm, ds]) => { const o = open(k, i), h = HOUSE.includes(k) && o, ok = o && canBuy(k, i, S.w);
+     const sub = !o ? '아직 없음' : h ? (ok ? `${M(Math.round(price(k,i)/10)*10)} · 대출 ${M(Math.round(Math.max(0, price(k,i) - S.w)/10)*10)}` : `🔒 ${M(need(k,i))} 있어야 (집값 40%)`) : ds;
+     return `<button class="ab ${ok ? '' : 'lock'}" onclick="pick('${k}')"><span class="i">${ic}</span><span><b>${nm}</b><small>${sub}</small></span></button>`; }).join('') + `</div>
+   <div class="mut" style="font-size:11.5px;margin-top:8px">🏠 아파트는 84㎡ 한 채. 집값의 40% 이상 있어야 사고, 모자란 만큼 대출(이자 = 예금금리+2%). 남는 돈은 예금으로.</div>`;
   return h;
 }
 function chart(){
@@ -96,9 +114,9 @@ function chart(){
    <text x="8" y="${H-2}">${S.s0+Y0-S.birth}살</text><text x="${W-8}" y="${H-2}" text-anchor="end">${2025-S.birth}살</text></svg>`;
 }
 function endView(){
-  const me = S.w, cmp = [['💰 예금만', sim(()=>'dep')], ['📈 주식만', sim(()=>'stock')], ['🏙️ 강남만', sim(()=>'gn')], ['🥇 금만', sim(()=>'gold')], ['🎯 매년 최고만 (신의 손)', sim(bestAt)], ['😵 매년 최악만', sim(i => A.filter(a=>open(a[0],i)).reduce((b,a)=>ret(a[0],i)<ret(b[0],i)?a:b)[0])]];
+  const me = S.w, cmp = [['💰 예금만', sim(()=>'dep')], ['📈 주식만', sim(()=>'stock')], ['🏙️ 강남 (모일 때까지 예금)', sim(()=>'gn')], ['🥇 금만', sim(()=>'gold')], ['🎯 매년 최고만 (신의 손)', sim(bestAt)], ['😵 매년 최악만', sim(worstAt)]];
   const all = [['🙋 나', me], ...cmp].sort((a,b)=>b[1]-a[1]), rank = all.findIndex(x=>x[0]==='🙋 나') + 1;
-  const hits = S.picks.filter((k, j) => k === bestAt(S.s0 + j)).length, cnt = {}; S.picks.forEach(k => cnt[k] = (cnt[k]||0) + 1);
+  const hits = (S.bestPicks || []).reduce((a, b) => a + b, 0), cnt = {}; S.picks.forEach(k => cnt[k] = (cnt[k]||0) + 1);
   const fav = Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0];
   return `<div class="top"><h1>투자만 <span>했다면?</span></h1><span class="mut">결과</span></div>
   <div class="card" style="text-align:center"><div class="mut">${S.birth}년생 · 2025년 ${2025-S.birth}살</div><div style="font-size:52px;margin:4px 0">${rank<=2?'🏆':rank<=4?'😎':'😅'}</div>
@@ -107,7 +125,7 @@ function endView(){
   <div class="card"><div class="step">같은 저축으로 다르게 했다면</div>${all.map(([n,v])=>`<div class="row" style="${n==='🙋 나'?'font-weight:900;color:var(--acc)':''}"><span>${n}</span><b>${M(v)}</b></div>`).join('')}</div>
   <button class="btn" onclick="share()">📤 결과 공유하기</button><div style="height:8px"></div>
   <button class="btn" style="background:var(--card);color:var(--ink);border:1px solid var(--line)" onclick="S=null;save();render()">🔄 다시 하기</button>
-  <div class="mut" style="margin-top:12px;font-size:11px;line-height:1.5">수익률: 코스피 연말 종가, 금·달러·비트코인은 원화 환산 연말가, 아파트는 KB 아파트 매매가격지수(1990~2018, 분당은 2002년까지 성남 주택종합)·한국부동산원 실거래가지수(2019~2025, 강남=서울·분당=경기 단위), 예금·채권은 근사 금리. 세금·수수료·대출은 빼고 계산했어요. 투자 권유가 아닌 게임이에요.</div>${adBox()}`;
+  <div class="mut" style="margin-top:12px;font-size:11px;line-height:1.5">수익률: 코스피 연말 종가, 금·달러·비트코인은 원화 환산 연말가, 아파트는 KB 아파트 매매가격지수(1990~2018, 분당은 2002년까지 성남 주택종합)·한국부동산원 실거래가지수(2019~2025, 강남=서울·분당=경기 단위), 예금·채권은 근사 금리. 아파트는 84㎡ 한 채 기준(가격은 KB 2019년 평균가에서 지수로 역산), 대출은 집값의 60%까지. 세금·수수료·전세는 빼고 계산했어요. 투자 권유가 아닌 게임이에요.</div>${adBox()}`;
 }
 function shareText(){ return `💸 투자만 했다면? ${S.birth}년생, 스무 살부터 매년 버튼 하나로\n2025년 ${2025-S.birth}살에 ${M(S.w)} 만들었어요\n${S.picks.map(k=>AK[k][1]).join('')}\n#인생2회차 #투자만했다면${/github\.io$/.test(location.hostname)?'\n'+location.origin+location.pathname:''}`; }
 async function share(){ const t = shareText(); try { if (navigator.share) { await navigator.share({ text: t }); return; } } catch(e) { if (e && e.name === 'AbortError') return; }
