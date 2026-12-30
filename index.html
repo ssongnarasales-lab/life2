@@ -7,6 +7,7 @@
 <meta property="og:image" content="https://ssongnarasales-lab.github.io/life2/og.png">
 <meta property="og:url" content="https://ssongnarasales-lab.github.io/life2/">
 <meta property="og:type" content="website">
+<script data-goatcounter="https://brickprice.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
 :root{--bg:#f4f1ea;--card:#fff;--ink:#1d1b18;--mut:#7a746a;--line:#e4dfd4;--acc:#c2410c;--up:#d0312d;--dn:#2563eb;
 --stock:#d0312d;--apt:#e08a1e;--coin:#8b5cf6;--gold:#c9a227;--usd:#16a34a;--bond:#0f766e;--dep:#94a3b8}
@@ -454,8 +455,9 @@ function startView(){
     <button class="btn2 ${endY===2025?'on':''}" onclick="START.end=2025;startView()">📜 역사만<br><span style="font-size:11px;opacity:.8">~2025 · 실제 기록만</span></button></div>
    ${a0 > 20 ? `<div class="mut" style="margin-top:6px;font-size:12px">게임 자료가 1990년부터라 ${a0}살 졸업반으로 시작해요</div>` : ''}
    ${yrs < 20 ? `<div class="mut" style="margin-top:6px;font-size:12px">젊을수록 플레이 기간이 짧아요</div>` : ''}</div>
-  <button class="btn" onclick="fresh(19900101, START.y, String(START.y), START.end || 2035); START=null; tab='play'; render(); scrollTo(0,0)">⏪ 스무 살로 돌아가기</button>${archive().length?`<div class="card" style="margin-top:12px"><div class="step">📒 지난 인생 ${archive().length}판</div>${archiveView(5)}</div>`:''}${adBox()}`;
+  <button class="btn" onclick="fresh(19900101, START.y, String(START.y), START.end || 2035); START=null; tab='play'; hit('start','인생 2회차 시작'); render(); scrollTo(0,0)">⏪ 스무 살로 돌아가기</button>${archive().length?`<div class="card" style="margin-top:12px"><div class="step">📒 지난 인생 ${archive().length}판</div>${archiveView(5)}</div>`:''}${adBox()}`;
 }
+function hit(n, t){ try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path:'life2-'+n, title:t, event:true}); } catch(e) {} }
 function newLife(){ START = {y: G ? G.birth : 1975, end: G ? G.end : 2035}; startView(); scrollTo(0,0); }
 function render(){
   if (START) return startView();
@@ -607,7 +609,7 @@ function advance(){
   const last = p.hist[p.hist.length-1], wr = G.log[0].wr;
   ui = {rolled:false, alloc: E.normAlloc(m.a, G), choice:null, acts:[], work:m.w}; save();
   const r1 = myRank();
-  if (G.over) archiveAdd(lifeSummary());
+  if (G.over) { archiveAdd(lifeSummary()); hit('finish','인생 2회차 끝까지'); }
   const dw = p.wealth - w0, pct = w0 > 0 ? dw / w0 * 100 : 0, bigL = lines.find(l => /합격|불합격|해고|살아남|결혼 ·|아이 탄생|사기 피해/.test(l));
   const bought = m.acts.filter(a=>a[0]==='buy').length, sold = m.acts.filter(a=>a[0]==='sell').length;
   let emo = pct > 40 ? '🚀' : pct > 15 ? '📈' : pct < -15 ? '💥' : pct < 0 ? '📉' : '🙂', title = pct > 40 ? '대박난 한 해!' : pct > 15 ? '잘 굴러간 한 해' : pct < -15 ? '휘청인 한 해' : pct < 0 ? '조금 아쉬운 한 해' : '무난한 한 해';
@@ -624,6 +626,7 @@ function advance(){
   for (const l of lines) h += `<div class="ln"><span>${l}</span></div>`;
   h += `<div style="height:12px"></div>`;
   h += `<button class="btn" onclick="closeM()">${G.over ? '최종 결과 보기' : (y+1)+'년으로'}</button>`;
+  if (!G.over && (G.i - G.s0) % 5 === 0) h += `<div style="margin-top:28px;border-top:1px solid var(--line)">${adBox()}</div>`;
   $('#modal').innerHTML = `<div class="modal" onclick="if(event.target===this)closeM()"><div class="sheet">${h}</div></div>`;
 
 }
@@ -659,7 +662,7 @@ function wealthView(){
     const pct = x.start ? Math.round(x.gain/x.start*100) : 0;
     h += `<div class="hrow"><div><b>${x.age}살</b><div class="mut" style="font-size:11px">${x.y}</div></div><div>${bar(x.alloc)}<div class="mut" style="font-size:11px;margin-top:2px">${E.NEWSX[x.y-E.Y0][0][2]}</div></div><div style="text-align:right"><b class="${pct>0?'up':pct<0?'dn':''}">${pct>0?'+':''}${pct}%</b><div class="mut" style="font-size:11px">${M(x.end)}</div></div></div>`;
   }
-  return h + '</div>' + (arcHtml || '');
+  return h + '</div>' + (arcHtml || '') + adBox();
 }
 /* ---------- 랭킹 ---------- */
 function rankView(){
@@ -667,7 +670,7 @@ function rankView(){
   let h = `<div class="card"><div class="seg">${[['score','종합'],['money','재산'],['heart','행복']].map(([k,t])=>`<button class="btn2 ${rkTab===k?'on':''}" onclick="rkTab='${k}';render()">${t}</button>`).join('')}</div>
   <div class="mut" style="margin-bottom:6px">종합 = 재산 점수(10배마다 +30) + 행복 ♥×1.5. 돈만으론 못 이겨요.</div>`;
   list.forEach((r,i) => { h += `<div class="rk ${r.p.bot?'':'me'}"><div class="n">${i+1}</div><div><b>${r.p.bot?r.p.name:'나 ('+r.p.name+')'}</b><div class="mut" style="font-size:11px">${r.p.bot?r.p.strat[0]+' · ':''}${M(r.p.wealth)} · ♥${r.p.hearts}</div></div><div><b>${fmt(r)}</b></div></div>`; });
-  return h + '</div>';
+  return h + '</div>' + adBox();
 }
 /* ---------- 자료 ---------- */
 function infoView(){
@@ -759,6 +762,7 @@ function drawCard(S){
   return c;
 }
 async function shareResult(S){
+  hit('share','인생 2회차 결과 공유');
   S = S || lifeSummary(); const c = drawCard(S), text = shareText(S);
   const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], 'insaeng2.png', {type:'image/png'});
   try { if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], text}); return; } } catch(e) { if (e && e.name === 'AbortError') return; }
